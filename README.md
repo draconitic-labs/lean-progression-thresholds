@@ -49,7 +49,8 @@ sha256sum -c Vendor.sha256
 lake exe cache get
 lake build
 lake env lean Audit.lean
-lake env leanchecker -v Lengths
+ulimit -s 65536
+LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Lengths
 ```
 
 [Audit.lean](Audit.lean) prints the axioms used by 34 declarations. The expected list for each is `propext`, `Classical.choice` and `Quot.sound`. The Python examples are independent checks. They require Python 3.10 or later and only the standard library.
