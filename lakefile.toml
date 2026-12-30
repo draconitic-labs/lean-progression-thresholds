@@ -1,0 +1,13 @@
+name = "progression_lengths"
+defaultTargets = ["Lengths"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Lengths"
+
+[[lean_lib]]
+name = "LeanPool"
